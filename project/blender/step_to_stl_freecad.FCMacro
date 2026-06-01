@@ -1,0 +1,40 @@
+import sys
+import os
+
+# FreeCAD macros receive extra args after --pass
+step_path = sys.argv[1] if len(sys.argv) > 1 else ""
+out_stl = sys.argv[2] if len(sys.argv) > 2 else ""
+
+def die(msg):
+    print(msg)
+    raise SystemExit(2)
+
+if not step_path or not out_stl:
+    die("Usage: step_to_stl_freecad.FCMacro --pass <input.step> <output.stl>")
+
+if not os.path.exists(step_path):
+    die(f"STEP not found: {step_path}")
+
+try:
+    import FreeCAD
+    import Part
+    import MeshPart
+except Exception as e:
+    die(f"FreeCAD import failed: {e}")
+
+try:
+    FreeCAD.newDocument("STEP")
+except Exception:
+    pass
+
+shape = Part.read(step_path)
+
+# Tessellation parameters: lower LinearDeflection => more triangles
+lin_def = 0.06
+ang_def = 0.30
+mesh = MeshPart.meshFromShape(Shape=shape, LinearDeflection=lin_def, AngularDeflection=ang_def, Relative=False)
+
+os.makedirs(os.path.dirname(out_stl), exist_ok=True)
+mesh.write(out_stl)
+print(f"Wrote STL: {out_stl}")
+

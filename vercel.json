@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "name": "ar-component-studio",
+  "rewrites": [
+    {
+      "source": "/output/(.*)",
+      "destination": "/project/output/$1"
+    },
+    {
+      "source": "/api/models",
+      "destination": "/project/app/models.json"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/project/app/$1"
+    }
+  ]
+}

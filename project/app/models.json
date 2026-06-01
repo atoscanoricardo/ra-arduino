@@ -1,0 +1,23 @@
+{
+  "models": [
+    "arduino_uno_r3.glb",
+    "battery_18650.glb",
+    "bmp280.glb",
+    "breadboard_400.glb",
+    "buzzer.glb",
+    "dht11.glb",
+    "holder_18650.glb",
+    "jumper_female.glb",
+    "jumper_male.glb",
+    "led_5mm_red.glb",
+    "mpu6050.glb",
+    "multimeter_eco.glb",
+    "nrf24l01.glb",
+    "resistor_10k.glb",
+    "sd_card_module.glb",
+    "solder_paste_8g.glb",
+    "solder_wire.glb",
+    "soldering_iron_40w.glb",
+    "switch_mini.glb"
+  ]
+}

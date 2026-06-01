@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Component Viewer</title>
+    <meta name="description" content="Visualizador de componentes electrónicos en 3D y Realidad Aumentada">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <header>
+            <div class="logo">⚡ AR <span>Component Studio</span></div>
+            <p>Laboratorio de componentes en 3D con Realidad Aumentada</p>
+        </header>
+
+        <main class="layout">
+            <!-- Sidebar: Lista y Acciones -->
+            <aside class="sidebar glass-panel">
+                <div class="search-wrap">
+                    <input type="text" id="search" placeholder="🔍 Buscar componente..." autocomplete="off" />
+                </div>
+                <div id="component-list" class="component-list"></div>
+                <div class="sidebar-footer">
+                    <a href="ar.html" target="_blank" class="primary-btn pulse-btn">🚀 Abrir Cámara RA</a>
+                    <a href="print.html" target="_blank" class="secondary-btn">🖨️ Imprimir Marcadores</a>
+                    <p class="muted-small">Abre la cámara en tu celular</p>
+                </div>
+            </aside>
+
+            <!-- Contenido Principal -->
+            <section class="main-content">
+                <div class="viewer-layout">
+                    <!-- Visor 3D -->
+                    <div class="viewer-card glass-panel" id="viewer-container">
+                        <div class="empty-state" id="empty-state">
+                            <span class="empty-icon">🔌</span>
+                            <h2>Selecciona un componente</h2>
+                        </div>
+                        <div class="quality-selector">
+                            <button class="q-btn-pc" onclick="setGlobalQuality('lite')">LITE</button>
+                            <button class="q-btn-pc active" onclick="setGlobalQuality('standard')">STD</button>
+                            <button class="q-btn-pc" onclick="setGlobalQuality('high')">HIGH</button>
+                        </div>
+                        <model-viewer id="viewer" ar ar-modes="webxr" camera-controls tone-mapping="neutral" shadow-intensity="0.8" auto-rotate hidden></model-viewer>
+                        <div class="viewer-footer" id="viewer-footer" hidden>
+                            <span class="dot"></span><span id="viewer-name">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Marcador para imprimir/escanear -->
+                    <div class="marker-preview glass-panel" id="marker-card" hidden>
+                        <h3>Marcador AR</h3>
+                        <div class="marker-canvas-wrap">
+                             <canvas id="marker-canvas" width="220" height="220"></canvas>
+                        </div>
+                        <div class="marker-info">
+                            <span id="marker-id-label" class="badge">Barcode 3x3: 0</span>
+                            <p>Este es el código que el celular detectará para mostrar el 3D.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
